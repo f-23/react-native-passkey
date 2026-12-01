@@ -33,7 +33,6 @@
     "typescript": "tsc --noEmit",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
     "prepare": "bob build",
-    "release": "release-it",
     "example": "yarn --cwd example",
     "bootstrap": "yarn example && yarn install && yarn example pods"
   },
@@ -61,7 +60,6 @@
     "@commitlint/config-conventional": "^17.0.2",
     "@react-native-community/eslint-config": "^3.0.2",
     "@react-native/babel-preset": "0.81.4",
-    "@release-it/conventional-changelog": "^5.0.0",
     "@types/jest": "^29.5.14",
     "@types/react": "19.1.0",
     "commitlint": "^17.0.2",
@@ -75,7 +73,6 @@
     "react": "19.1.1",
     "react-native": "0.81.4",
     "react-native-builder-bob": "^0.20.0",
-    "release-it": "^15.0.0",
     "typescript": "^5.8.3"
   },
   "resolutions": {
@@ -92,27 +89,6 @@
     "extends": [
       "@commitlint/config-conventional"
     ]
-  },
-  "release-it": {
-    "name": "react-native-passkey",
-    "git": {
-      "changelog": "git log --pretty=format:\"* %s (%h)\" ${from}...${to}",
-      "commitMessage": "chore: release ${version}",
-      "tagName": "v${version}"
-    },
-    "npm": {
-      "publish": true
-    },
-    "github": {
-      "release": true
-    },
-    "plugins": {
-      "@release-it/conventional-changelog": {
-        "preset": "angular",
-        "infile": "CHANGELOG.md",
-        "ignoreRecommendedBump": true
-      }
-    }
   },
   "eslintConfig": {
     "root": true,
