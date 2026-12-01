@@ -135,7 +135,7 @@ class PasskeyModule(reactContext: ReactApplicationContext) : ReactContextBaseJav
     val context = reactApplicationContext.currentActivity ?: reactApplicationContext.applicationContext
     val credentialManager = CredentialManager.create(reactApplicationContext.applicationContext)
 
-    inFlight = mainScope.launch {
+    mainScope.launch {
       try {
         val result = withRequestTimeout(requestJson) {
           try {
@@ -188,7 +188,7 @@ class PasskeyModule(reactContext: ReactApplicationContext) : ReactContextBaseJav
       listOf(GetRestoreCredentialOption(requestJson))
     )
 
-    inFlight = mainScope.launch {
+    mainScope.launch {
       try {
         val result = withRequestTimeout(requestJson) {
           credentialManager.getCredential(context, getCredentialRequest)
