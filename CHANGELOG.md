@@ -1,4 +1,20 @@
+## [3.7.0](https://github.com/f-23/react-native-passkey/compare/v3.6.2...v3.7.0) (2026-12-01)
 
+
+### Features
+
+* add Android Restore Credentials support ([623fda5](https://github.com/f-23/react-native-passkey/commit/623fda57f0b1196d0d608e11865f437fdb59672c))
+* add Android Restore Credentials support ([95d9f9a](https://github.com/f-23/react-native-passkey/commit/95d9f9a6d78dc8fcf6ac1af893d90e25bf8418bd))
+* honour the request timeout natively and add Passkey.cancel() ([c5dd733](https://github.com/f-23/react-native-passkey/commit/c5dd733a54c4bdee2c5b0d58b80e30422cfacfdf))
+* honour the request timeout natively and add Passkey.cancel() ([7d637dd](https://github.com/f-23/react-native-passkey/commit/7d637dd7137d668fccc140ed5653d47300975744))
+* **ios:** add Swift Package Manager support ([2acc58f](https://github.com/f-23/react-native-passkey/commit/2acc58f3d5862ac23ac9a447720724464bebf2a8))
+* **ios:** add Swift Package Manager support ([dc87662](https://github.com/f-23/react-native-passkey/commit/dc8766257df8b49d8fce0bb6b95fb8b9dc2962bc))
+
+
+### Bug Fixes
+
+* **ios:** always return clientExtensionResults ([cddff12](https://github.com/f-23/react-native-passkey/commit/cddff120c34db1ae544bcc84ada88f81491591a7))
+* **ios:** always return clientExtensionResults ([0891960](https://github.com/f-23/react-native-passkey/commit/0891960591ea4ecf2e2fbf9a07bad47d0031fba5)), closes [#125](https://github.com/f-23/react-native-passkey/issues/125)
 
 ## [3.6.2](https://github.com/f-23/react-native-passkey/compare/v3.6.1...v3.6.2) (2026-09-08)
 
