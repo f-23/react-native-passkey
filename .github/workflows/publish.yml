@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - stable
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to re-publish
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -15,6 +21,7 @@ concurrency:
 jobs:
   release-please:
     name: Release PR / GitHub release
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -23,9 +30,8 @@ jobs:
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
-      version: ${{ steps.release.outputs.version }}
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@v5
         id: release
         with:
           config-file: release-please-config.json
@@ -34,22 +40,29 @@ jobs:
   checks:
     name: Lint, type check & test
     needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
+    if: >-
+      !cancelled() &&
+      (github.event_name == 'workflow_dispatch' ||
+       needs.release-please.outputs.release_created == 'true')
     uses: ./.github/workflows/main.yml
+    with:
+      ref: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
 
   publish:
-    name: Publish to npm
+    name: Stage on npm
     needs: [release-please, checks]
-    if: needs.release-please.outputs.release_created == 'true'
+    if: ${{ !cancelled() && needs.checks.result == 'success' }}
     runs-on: ubuntu-latest
     environment: npm
     permissions:
       contents: read
       id-token: write
+    env:
+      TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ needs.release-please.outputs.tag_name }}
+          ref: ${{ env.TAG }}
 
       - run: corepack enable
 
@@ -60,7 +73,15 @@ jobs:
           cache: yarn
 
       - name: Update npm
-        run: npm install -g npm@latest
+        run: npm install -g npm@^11.15.0
+
+      - name: Verify tag matches package.json version
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if [ "${TAG#v}" != "$PKG_VERSION" ]; then
+            echo "::error::Tag '$TAG' does not match package.json version '$PKG_VERSION'"
+            exit 1
+          fi
 
       - name: Install dependencies
         run: yarn install --immutable
@@ -68,10 +89,8 @@ jobs:
       - name: Build
         run: yarn run prepare
 
-      - name: Publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          VERSION: ${{ needs.release-please.outputs.version }}
+      - name: Stage publish
         run: |
-          if [[ "$VERSION" == *-* ]]; then DIST_TAG=next; else DIST_TAG=latest; fi
-          npm publish --provenance --access public --tag "$DIST_TAG"
+          # Pre-release versions go to the "next" dist-tag
+          if [[ "$TAG" == *-* ]]; then DIST_TAG=next; else DIST_TAG=latest; fi
+          npm stage publish --provenance --access public --tag "$DIST_TAG"
