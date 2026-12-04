@@ -12,6 +12,13 @@
 
 * **ios:** always return clientExtensionResults ([0891960](https://github.com/f-23/react-native-passkey/commit/0891960591ea4ecf2e2fbf9a07bad47d0031fba5)), closes [#125](https://github.com/f-23/react-native-passkey/issues/125)
 
+## [3.7.1](https://github.com/f-23/react-native-passkey/compare/v3.7.0...v3.7.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* preserve native user and configuration error codes ([#113](https://github.com/f-23/react-native-passkey/issues/113)) ([0aeb8bb](https://github.com/f-23/react-native-passkey/commit/0aeb8bbdec7e5bd4037c9d448fc4c54cced4f3aa))
+
 ## [3.6.2](https://github.com/f-23/react-native-passkey/compare/v3.6.1...v3.6.2) (2026-09-08)
 
 
